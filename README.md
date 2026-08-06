@@ -33,7 +33,7 @@ Chronos AI is a **production-ready, full-stack RAG platform** that combines adva
 
 ### 🧠 **Advanced AI/ML**
 - **Hybrid Search**: Combines semantic (BGE embeddings) and lexical (BM25) search with cross-encoder reranking
-- **Agentic Reasoning**: Multi-step workflows with reflection, retry logic, and dynamic strategy selection
+- **Agentic Reasoning**: Multi-step workflows with reflection, intelligent retry logic, and dynamic strategy selection
 - **Knowledge Graphs**: Entity extraction and graph-augmented retrieval for complex queries
 - **Streaming Responses**: Real-time token generation with Server-Sent Events (SSE)
 
