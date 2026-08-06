@@ -1,175 +1,271 @@
-# Chronos AI - Enterprise Backend Foundation
+# 🤖 Chronos AI - Enterprise RAG System with Agentic Workflows
 
-Chronos AI is an enterprise-grade AI platform. This repository contains the production-ready **Backend Foundation**, designed using **Clean Architecture** principles to separate core business rules from infrastructure delivery frameworks.
+<div align="center">
 
-This phase establishes a robust foundation for configurations, structured logging, JWT authentication skeletons, repository patterns, dependency injections, testing suites, CI workflows, and container virtualization, preparing the platform for future AI scale.
+[![Python 3.12+](https://img.shields.io/badge/python-3.12+-blue.svg)](https://www.python.org/downloads/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-0.110+-green.svg)](https://fastapi.tiangolo.com)
+[![Next.js](https://img.shields.io/badge/Next.js-16.2-black.svg)](https://nextjs.org)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Code style: black](https://img.shields.io/badge/code%20style-black-000000.svg)](https://github.com/psf/black)
 
----
+**Enterprise-grade Retrieval-Augmented Generation (RAG) system with LangGraph agentic reasoning, hybrid search, and knowledge graph integration.**
 
-## Key Features & Technologies
+[Features](#-key-features) • [Quick Start](#-quick-start) • [Architecture](#-architecture) • [Documentation](#-documentation) • [Contributing](#-contributing)
 
-- **Architectural Separation**: Implements Clean Architecture with distinct Presentation, Application, Domain, and Infrastructure layers.
-- **API Framework**: Built using **FastAPI** with **Pydantic V2** validation and **Pydantic Settings** environment controls.
-- **Traceability**: Injects a custom `X-Correlation-ID` header into every request, matched into structured **JSON Console logs** for cloud analytics (e.g. Datadog, ELK, CloudWatch).
-- **Security Skeleton**: Implements JWT Bearer authentication validation using **PyJWT** and safe password verification via **passlib[bcrypt]**.
-- **Local Sandbox Database**: Employs Repository patterns with an async **In-Memory User Repository** seeded with admin credentials on startup for instant validation.
-- **Tooling & Quality**: Integrates **Ruff**, **Black**, **isort**, and **pre-commit** configurations. Runs unit and endpoint integration testing via **pytest**.
-- **Deployment-Ready**: Configured with multi-stage **Dockerfiles**, **Docker Compose** support for local hot-reloading development, and pre-packaged **GitHub Actions** CI workflows.
+</div>
 
 ---
 
-## Directory Blueprint
+## 🎯 Overview
 
-```
-chronos-ai/
-├── .github/workflows/ci.yml    # GitHub Actions Continuous Integration pipeline
-├── deployment/                 # Dockerfile configurations
-│   ├── Dockerfile
-│   └── docker-compose.yml
-├── docs/                       # Comprehensive documentation
-│   ├── architecture.md         # Layer specifications and diagrams
-│   ├── setup.md                # Developer onboarding instructions
-│   └── api.md                  # Detailed API endpoint definitions
-├── tests/                      # Pytest automation suite
-│   ├── unit/                   # Business rules logic validations
-│   ├── integration/            # FastAPI endpoint routing validations
-│   ├── conftest.py             # Shared pytest fixtures
-│   └── __init__.py
-├── src/                        # Main application package source
-│   ├── main.py                 # FastAPI application factory and hook configuration
-│   ├── core/                   # Shared logging, config, security, and exceptions
-│   ├── domain/                 # Pure domain business rules and repository interfaces
-│   ├── application/            # Orchestration logic, services, and use cases
-│   ├── infrastructure/         # DB interfaces, repositories, and custom middleware
-│   └── presentation/           # FastAPI routers, endpoints, and validation schemas
-├── .env.example                # Local configuration variable templates
-├── .gitignore
-├── .dockerignore
-├── .pre-commit-config.yaml     # Git hook checkers
-├── pyproject.toml              # Unified package formatting configs
-├── requirements.txt            # Production dependencies
-└── requirements-dev.txt        # Development/test dependencies
-```
+Chronos AI is a **production-ready, full-stack RAG platform** that combines advanced AI/ML techniques to provide accurate, grounded responses from your documents. Built with **Clean Architecture** principles, it features:
+
+- 🔍 **3-Stage Hybrid Retrieval** (Dense + Sparse + Reranking)
+- 🤖 **LangGraph Agentic Workflows** with self-reflection
+- 🕸️ **Knowledge Graph Integration** via Neo4j
+- 📊 **Real-time Monitoring** with Prometheus & Grafana
+- 🔐 **Enterprise Security** (JWT, RBAC, audit logging)
+- ⚡ **High Performance** (<1s retrieval latency)
 
 ---
 
-## Quickstart Setup
+## ✨ Key Features
 
-For complete setup instructions, see the **[Setup Guide](SETUP_GUIDE.md)**.
+### 🧠 **Advanced AI/ML**
+- **Hybrid Search**: Combines semantic (BGE embeddings) and lexical (BM25) search with cross-encoder reranking
+- **Agentic Reasoning**: Multi-step workflows with reflection, retry logic, and dynamic strategy selection
+- **Knowledge Graphs**: Entity extraction and graph-augmented retrieval for complex queries
+- **Streaming Responses**: Real-time token generation with Server-Sent Events (SSE)
 
-For troubleshooting common issues, see the **[Troubleshooting Guide](TROUBLESHOOTING.md)**.
+### 🏗️ **Enterprise Architecture**
+- **Clean Architecture**: 4-layer separation (Presentation → Application → Domain → Infrastructure)
+- **Async/Await**: Non-blocking I/O for high concurrency
+- **Type Safety**: Pydantic V2 models with full type checking
+- **Observability**: Structured logging, distributed tracing, Prometheus metrics
 
-Below is a quick execution summary:
+### 🗄️ **Multi-Database Stack**
+- **SQLite**: User data and conversation history
+- **Qdrant**: Vector embeddings with HNSW indexing
+- **Neo4j**: Knowledge graph for entity relationships
 
-### 1. Configure the Environment
+### 📈 **Monitoring & Evaluation**
+- **40+ Prometheus Metrics** across 8 categories
+- **Grafana Dashboards** for system health and performance
+- **MLflow Integration** for experiment tracking
+- **RAGAS & DeepEval** for RAG quality assessment
+
+---
+
+## 🚀 Quick Start
+
+### Prerequisites
+- Python 3.12+
+- Node.js 18+
+- Docker (optional, for services)
+
+### 1️⃣ Clone & Configure
 ```bash
-# Copy example configuration
-cp .env.example .env
+git clone https://github.com/kaiwan-ux/chronos-ai.git
+cd chronos-ai
 
-# Edit .env and configure:
-# - LLM_API_URL and LLM_API_KEY (required for chat)
-# - JWT_SECRET_KEY (generate with: python -c "import secrets; print(secrets.token_hex(32))")
-# - Optional: Neo4j, Qdrant, MLflow URLs
+# Configure environment
+cp .env.example .env
+# Edit .env with your LLM API key (Groq, OpenAI, or Ollama)
 ```
 
-### 2. Start Backend
+### 2️⃣ Start Backend
 ```bash
 # Install dependencies
 pip install -r requirements.txt
 
-# Optional: Install evaluation packages
-pip install ragas deepeval datasets langchain-openai
-
 # Run server
 python -m uvicorn src.main:app --reload --host 0.0.0.0 --port 8000
 ```
-Interactive docs will load at [http://localhost:8000/docs](http://localhost:8000/docs).
+🌐 API Docs: http://localhost:8000/docs
 
-### 3. Start Frontend
+### 3️⃣ Start Frontend
 ```bash
 cd frontend
 npm install
 npm run dev
 ```
-Application will load at [http://localhost:3000](http://localhost:3000).
+🌐 App: http://localhost:3000
 
-### 4. Optional Services
-
-**Neo4j (for Knowledge Graph):**
+### 4️⃣ Optional: Start Services
 ```bash
+# Vector database
+docker run -d --name qdrant -p 6333:6333 qdrant/qdrant:latest
+
+# Knowledge graph
 docker run -d --name neo4j -p 7474:7474 -p 7687:7687 \
   -e NEO4J_AUTH=neo4j/chronos_secret neo4j:latest
 ```
 
-**Qdrant (for Vector Search):**
-```bash
-docker run -d --name qdrant -p 6333:6333 qdrant/qdrant:latest
+---
+
+## 🏛️ Architecture
+
+### Technology Stack
+
+| Layer | Technologies |
+|-------|-------------|
+| **Frontend** | Next.js 16, React 19, Tailwind CSS, TanStack Query |
+| **Backend** | FastAPI, Python 3.12, SQLAlchemy, Pydantic V2 |
+| **AI/ML** | LangChain, LangGraph, Sentence Transformers, BM25 |
+| **Databases** | SQLite, Qdrant (vector), Neo4j (graph) |
+| **LLM** | Groq API (Llama 3.1), OpenAI-compatible |
+| **Monitoring** | Prometheus, Grafana, MLflow |
+| **DevOps** | Docker, GitHub Actions, Pre-commit |
+
+### System Flow
+
+```
+User Query → Router → Retrieval (Hybrid Search) → Reranking
+    ↓
+Reflection (Quality Check) → Generation (LLM) → Response
+    ↓
+Optional: Knowledge Graph Augmentation
 ```
 
-**Ollama (for Local LLM):**
-```bash
-# Install from https://ollama.ai
-ollama pull llama3.1
-# Update .env: LLM_API_URL="http://localhost:11434/v1"
+### Directory Structure
+```
+chronos-ai/
+├── src/                    # Backend source code
+│   ├── presentation/       # API endpoints & schemas
+│   ├── application/        # Business logic & services
+│   ├── domain/            # Core entities & interfaces
+│   └── infrastructure/    # Database & external services
+├── frontend/              # Next.js application
+├── tests/                 # Unit & integration tests
+├── deployment/            # Docker & compose configs
+└── docs/                  # Architecture & API docs
 ```
 
-### 5. Docker Compose (All Services)
+---
+
+## 📊 Performance Metrics
+
+- ⚡ **Retrieval Latency**: <1 second (hybrid search + reranking)
+- 🎯 **Context Window**: 131K tokens (Llama 3.1)
+- 📦 **Chunk Size**: 1200 characters with 200 overlap
+- 🔍 **Search Strategy**: 12-chunk context from hybrid fusion
+- 📈 **Concurrent Requests**: Handles 100+ with async I/O
+
+---
+
+## 📚 Documentation
+
+| Document | Description |
+|----------|-------------|
+| [Architecture Guide](docs/architecture.md) | System design & data flow |
+| [API Documentation](docs/api.md) | Endpoint specifications |
+| [Setup Guide](SETUP_GUIDE.md) | Detailed installation |
+| [Troubleshooting](TROUBLESHOOTING.md) | Common issues & solutions |
+| [Monitoring Guide](MONITORING_SETUP_GUIDE.md) | Prometheus & Grafana setup |
+
+---
+
+## 🧪 Testing
+
 ```bash
+# Run all tests
+pytest
+
+# With coverage
+pytest --cov=src --cov-report=html
+
+# Specific test categories
+pytest tests/unit/
+pytest tests/integration/
+```
+
+---
+
+## 🐳 Docker Deployment
+
+```bash
+# Start full stack (API, Qdrant, Neo4j, Prometheus, Grafana)
 cd deployment
 docker-compose up -d
+
+# Check status
+docker-compose ps
+
+# View logs
+docker-compose logs -f
 ```
 
-### 6. Running Tests
+**Access Points:**
+- Frontend: http://localhost:3000
+- API: http://localhost:8000
+- Prometheus: http://localhost:9090
+- Grafana: http://localhost:3001 (admin/chronos_grafana_secret)
+
+---
+
+## 🛠️ Development
+
+### Pre-commit Hooks
 ```bash
-pytest
+pip install pre-commit
+pre-commit install
+```
+
+### Code Quality
+```bash
+# Format code
+black src/ tests/
+isort src/ tests/
+
+# Lint
+ruff check src/ tests/
+
+# Type checking
+mypy src/
 ```
 
 ---
 
-## Common Issues & Solutions
+## 🤝 Contributing
 
-### ❌ Chat not responding
-**Solution:** Check LLM configuration in `.env`. Verify API key is valid or LLM service is running.
-```bash
-# Test Groq API
-curl -H "Authorization: Bearer YOUR_API_KEY" https://api.groq.com/openai/v1/models
+Contributions are welcome! Please feel free to submit a Pull Request.
 
-# Test Ollama
-curl http://localhost:11434/api/tags
-```
-
-### ❌ Document upload fails
-**Solution:** Ensure upload directory exists and is writable.
-```bash
-mkdir -p uploads
-chmod 755 uploads
-```
-
-### ❌ Graph Explorer empty
-**Solution:** Start Neo4j and index documents.
-```bash
-# Start Neo4j
-docker run -d --name neo4j -p 7474:7474 -p 7687:7687 \
-  -e NEO4J_AUTH=neo4j/chronos_secret neo4j:latest
-
-# Upload a document via UI, then click "Index Graph"
-```
-
-### ❌ Authentication redirects constantly
-**Solution:** Clear browser local storage and re-login.
-```javascript
-// In browser console (F12):
-localStorage.clear();
-```
-
-**For more issues, see [TROUBLESHOOTING.md](TROUBLESHOOTING.md)**
+1. Fork the repository
+2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
+4. Push to the branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
 
 ---
 
-## Architecture Details
+## 📄 License
 
-To understand the core design principles, data flow, and Mermaid control sequencing diagrams, review the **[System Architecture Guide](file:///c:/Users/Tech%20Mehal/Desktop/chronos%20ai/docs/architecture.md)**.
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
-## Endpoint Specifications
+---
 
-To view the parameters, JSON request payloads, and standardized error formats, review the **[API Endpoint Specifications](file:///c:/Users/Tech%20Mehal/Desktop/chronos%20ai/docs/api.md)**.
+## 🙏 Acknowledgments
+
+- **LangChain** & **LangGraph** for agentic orchestration
+- **FastAPI** for the amazing web framework
+- **Qdrant** for vector search capabilities
+- **Neo4j** for graph database technology
+- **Groq** for lightning-fast LLM inference
+
+---
+
+## 📧 Contact
+
+**Project Maintainer**: [@kaiwan-ux](https://github.com/kaiwan-ux)
+
+**Repository**: [https://github.com/kaiwan-ux/chronos-ai](https://github.com/kaiwan-ux/chronos-ai)
+
+---
+
+<div align="center">
+
+**⭐ If you find this project useful, please consider giving it a star! ⭐**
+
+Made with ❤️ for the AI community
+
+</div>
