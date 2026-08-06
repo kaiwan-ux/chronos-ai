@@ -1,0 +1,210 @@
+version: '3.8'
+
+# ============================================================
+# Chronos AI — Full Stack Docker Compose
+# Phase 7: All services including observability stack
+#
+# Services:
+#   api       — Chronos AI FastAPI application
+#   qdrant    — Vector database (Phase 3)
+#   neo4j     — Knowledge graph (Phase 6)
+#   vllm      — LLM inference server (Phase 4)
+#   prometheus — Metrics collection (Phase 7)
+#   grafana   — Dashboards (Phase 7)
+#   mlflow    — Experiment tracking (Phase 7)
+# ============================================================
+
+x-logging: &default-logging
+  driver: "json-file"
+  options:
+    max-size: "50m"
+    max-file: "3"
+
+services:
+
+  # ── Chronos AI API ──────────────────────────────────────────────────────────
+  api:
+    container_name: chronos_ai_api
+    build:
+      context: ..
+      dockerfile: deployment/Dockerfile
+    ports:
+      - "8000:8000"
+    volumes:
+      - ../src:/app/src
+      - uploads_data:/app/uploads
+    env_file:
+      - ../.env
+    environment:
+      - APP_ENV=development
+      - DEBUG=true
+      - QDRANT_URL=http://qdrant:6333
+      - NEO4J_URI=bolt://neo4j:7687
+      - LLM_API_URL=http://vllm:8001/v1
+      - MLFLOW_TRACKING_URI=http://mlflow:5000
+      - PROMETHEUS_ENABLED=true
+    command: uvicorn src.main:app --host 0.0.0.0 --port 8000 --reload
+    depends_on:
+      - qdrant
+      - neo4j
+      - mlflow
+    restart: unless-stopped
+    logging: *default-logging
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 15s
+
+  # ── Qdrant Vector Database ──────────────────────────────────────────────────
+  qdrant:
+    image: qdrant/qdrant:v1.9.2
+    container_name: chronos_qdrant
+    ports:
+      - "6333:6333"   # HTTP API
+      - "6334:6334"   # gRPC API
+    volumes:
+      - qdrant_storage:/qdrant/storage
+    environment:
+      - QDRANT__TELEMETRY_DISABLED=true
+    restart: unless-stopped
+    logging: *default-logging
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:6333/healthz"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # ── Neo4j Knowledge Graph ───────────────────────────────────────────────────
+  neo4j:
+    image: neo4j:5.19-community
+    container_name: chronos_neo4j
+    ports:
+      - "7474:7474"   # Browser UI
+      - "7687:7687"   # Bolt protocol
+    volumes:
+      - neo4j_data:/data
+      - neo4j_logs:/logs
+    environment:
+      - NEO4J_AUTH=neo4j/chronos_secret
+      - NEO4J_PLUGINS=["apoc"]
+      - NEO4J_dbms_security_procedures_unrestricted=apoc.*
+      - NEO4J_dbms_memory_heap_initial__size=512m
+      - NEO4J_dbms_memory_heap_max__size=1G
+    restart: unless-stopped
+    logging: *default-logging
+    healthcheck:
+      test: ["CMD", "neo4j", "status"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+
+  # ── vLLM Inference Server ───────────────────────────────────────────────────
+  # Requires GPU. Remove this service if running CPU-only.
+  # Replace with any OpenAI-compatible server (Ollama, LM Studio, etc.)
+  vllm:
+    image: vllm/vllm-openai:v0.4.3
+    container_name: chronos_vllm
+    ports:
+      - "8001:8001"
+    volumes:
+      - hf_cache:/root/.cache/huggingface
+    environment:
+      - HUGGING_FACE_HUB_TOKEN=${HF_TOKEN:-}
+    command: >
+      --model meta-llama/Meta-Llama-3.1-8B-Instruct
+      --host 0.0.0.0
+      --port 8001
+      --max-model-len 4096
+      --dtype auto
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    restart: unless-stopped
+    logging: *default-logging
+    profiles:
+      - gpu  # Only starts with: docker compose --profile gpu up
+
+  # ── Prometheus Metrics Collection ───────────────────────────────────────────
+  prometheus:
+    image: prom/prometheus:v2.51.2
+    container_name: chronos_prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus_data:/prometheus
+    command:
+      - "--config.file=/etc/prometheus/prometheus.yml"
+      - "--storage.tsdb.path=/prometheus"
+      - "--storage.tsdb.retention.time=30d"
+      - "--web.console.libraries=/usr/share/prometheus/console_libraries"
+      - "--web.console.templates=/usr/share/prometheus/consoles"
+      - "--web.enable-lifecycle"
+    restart: unless-stopped
+    logging: *default-logging
+    depends_on:
+      - api
+
+  # ── Grafana Dashboards ──────────────────────────────────────────────────────
+  grafana:
+    image: grafana/grafana:10.4.2
+    container_name: chronos_grafana
+    ports:
+      - "3001:3000"
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - grafana_data:/var/lib/grafana
+    environment:
+      - GF_SECURITY_ADMIN_USER=admin
+      - GF_SECURITY_ADMIN_PASSWORD=chronos_grafana_secret
+      - GF_USERS_ALLOW_SIGN_UP=false
+      - GF_ANALYTICS_REPORTING_ENABLED=false
+      - GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH=/etc/grafana/provisioning/dashboards/system_health.json
+    restart: unless-stopped
+    logging: *default-logging
+    depends_on:
+      - prometheus
+
+  # ── MLflow Experiment Tracking ──────────────────────────────────────────────
+  mlflow:
+    image: ghcr.io/mlflow/mlflow:v2.13.0
+    container_name: chronos_mlflow
+    ports:
+      - "5001:5000"
+    volumes:
+      - mlflow_data:/mlflow/mlruns
+      - mlflow_artifacts:/mlflow/mlartifacts
+    command: >
+      mlflow server
+      --host 0.0.0.0
+      --port 5000
+      --backend-store-uri /mlflow/mlruns
+      --default-artifact-root /mlflow/mlartifacts
+      --serve-artifacts
+    restart: unless-stopped
+    logging: *default-logging
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+# ── Volumes ──────────────────────────────────────────────────────────────────
+volumes:
+  uploads_data:
+  qdrant_storage:
+  neo4j_data:
+  neo4j_logs:
+  hf_cache:
+  prometheus_data:
+  grafana_data:
+  mlflow_data:
+  mlflow_artifacts:

@@ -1,0 +1,70 @@
+INFO:     Started server process [10992]
+INFO:     Waiting for application startup.
+C:\Users\Tech Mehal\Desktop\chronos ai\.venv\Lib\site-packages\qdrant_client\async_qdrant_remote.py:231: UserWarning: Failed to obtain server version. Unable to check client-server compatibility. Set check_compatibility=False to skip version check.
+  show_warning(
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|##########| 199/199 [00:00<00:00, 5782.76it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][A
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][A[ABatches: 100%|##########| 1/1 [00:01<00:00,  1.96s/it]
+Batches: 100%|##########| 1/1 [00:01<00:00,  1.91s/it][ABatches: 100%|##########| 1/1 [00:01<00:00,  1.97s/it]
+Batches: 100%|##########| 1/1 [00:01<00:00,  1.92s/it]
+
+
+Batches: 100%|##########| 1/1 [00:02<00:00,  2.04s/it][A[ABatches: 100%|##########| 1/1 [00:02<00:00,  2.05s/it]
+--- Logging error ---
+Traceback (most recent call last):
+  File "C:\Program Files\Python312\Lib\logging\__init__.py", line 1163, in emit
+    stream.write(msg + self.terminator)
+  File "C:\Program Files\Python312\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u22c6' in position 261: character maps to <undefined>
+Call stack:
+  File "C:\Users\Tech Mehal\Desktop\chronos ai\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 4353, in flush
+    self._flush(objects)
+  File "C:\Users\Tech Mehal\Desktop\chronos ai\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 4449, in _flush
+    flush_context.execute()
+  File "C:\Users\Tech Mehal\Desktop\chronos ai\.venv\Lib\site-packages\sqlalchemy\orm\unitofwork.py", line 465, in execute
+    rec.execute(self)
+  File "C:\Users\Tech Mehal\Desktop\chronos ai\.venv\Lib\site-packages\sqlalchemy\orm\unitofwork.py", line 641, in execute
+    util.preloaded.orm_persistence.save_obj(
+  File "C:\Users\Tech Mehal\Desktop\chronos ai\.venv\Lib\site-packages\sqlalchemy\orm\persistence.py", line 94, in save_obj
+    _emit_insert_statements(
+  File "C:\Users\Tech Mehal\Desktop\chronos ai\.venv\Lib\site-packages\sqlalchemy\orm\persistence.py", line 1049, in _emit_insert_statements
+    result = connection.execute(
+  File "C:\Users\Tech Mehal\Desktop\chronos ai\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1421, in execute
+    return meth(
+  File "C:\Users\Tech Mehal\Desktop\chronos ai\.venv\Lib\site-packages\sqlalchemy\sql\elements.py", line 526, in _execute_on_connection
+    return connection._execute_clauseelement(
+  File "C:\Users\Tech Mehal\Desktop\chronos ai\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1643, in _execute_clauseelement
+    ret = self._execute_context(
+  File "C:\Users\Tech Mehal\Desktop\chronos ai\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1848, in _execute_context
+    return self._exec_single_context(
+  File "C:\Users\Tech Mehal\Desktop\chronos ai\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1906, in _exec_single_context
+    self._log_info(
+  File "C:\Users\Tech Mehal\Desktop\chronos ai\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 188, in _log_info
+    self.engine.logger.info(message, *arg, **kw)
+  File "C:\Users\Tech Mehal\Desktop\chronos ai\.venv\Lib\site-packages\sqlalchemy\log.py", line 159, in info
+    self.log(logging.INFO, msg, *args, **kwargs)
+  File "C:\Users\Tech Mehal\Desktop\chronos ai\.venv\Lib\site-packages\sqlalchemy\log.py", line 210, in log
+    self.logger._log(level, msg, args, **kwargs)
+Message: '[%s] %r'
+Arguments: ('cached since 193.2s ago', [('8232588d-4423-472f-8681-e24a6fa595c3', 'd5077a36-bde4-4e90-84d4-4559458ef2da', 0, 'Retrieval-Augmented Generation for\nKnowledge-Intensive NLP Tasks\nPatrick Lewis†‡, Ethan Perez\u22c6,\nAleksandra Piktus†, Fabio Petroni†, Vladimir Karpu ... (396 characters truncated) ... s. However, their ability to access and precisely manipulate knowl-\nedge is still limited, and hence on knowledge-intensive tasks, their performance', 1, 86, '2026-07-02 23:55:14.877525'), ('181720ef-6f59-45f8-b15f-8d9960928bdf', 'd5077a36-bde4-4e90-84d4-4559458ef2da', 1, 'edge is still limited, and hence on knowledge-intensive tasks, their performance\nlags behind task-speci\ufb01c architectures. Additionally, providing pro ... (343 characters truncated) ... RAG) — models which combine pre-trained parametric and non-parametric mem-\nory for language generation. We introduce RAG models where the parametric', 1, 82, '2026-07-02 23:55:14.877525'), ('11712caf-0666-4c53-9ffb-09a1db59307a', 'd5077a36-bde4-4e90-84d4-4559458ef2da', 2, 'ory for language generation. We introduce RAG models where the parametric\nmemory is a pre-trained seq2seq model and the non-parametric memory is a d ... (338 characters truncated) ...  NLP tasks and set the state of the art on three open domain QA tasks,\noutperforming parametric seq2seq models and task-speci\ufb01c retrieve-and-extract', 1, 97, '2026-07-02 23:55:14.877525'), ('7b6cecb7-59ab-4ccc-a964-5785c424905b', 'd5077a36-bde4-4e90-84d4-4559458ef2da', 3, 'outperforming parametric seq2seq models and task-speci\ufb01c retrieve-and-extract\narchitectures. For language generation tasks, we \ufb01nd that RAG models g ... (377 characters truncated) ... lopment is exciting, such models do have down-\nsides: They cannot easily expand or revise their memory, can’t straightforwardly provide insight into', 1, 94, '2026-07-02 23:55:14.877525'), ('d973cf93-5629-4d15-a06d-7a02426fc55b', 'd5077a36-bde4-4e90-84d4-4559458ef2da', 4, 'sides: They cannot easily expand or revise their memory, can’t straightforwardly provide insight into\ntheir predictions, and may produce “hallucinat ... (325 characters truncated) ... els that\ncombine masked language models [8] with a differentiable retriever, have shown promising results,\narXiv:2005.11401v4  [cs.CL]  12 Apr 2021', 1, 85, '2026-07-02 23:55:14.877525'), ('0878e915-361a-40f9-afca-0022b1f73bbb', 'd5077a36-bde4-4e90-84d4-4559458ef2da', 5, 'The Divine\nComedy (x)\nq\nQuery\nEncoder\nq(x)\nMIPS\np\u03b8\nGenerator\xa0p\u03b8\n(Parametric)\nMargin-\nalize\nThis 14th century work\nis divided into 3\n ... (386 characters truncated) ... les.  (y)\nQuestion Answering:\nAnswer Generation\nRetriever p\u03b7\n(Non-Parametric)\nz4\nz3\nz2\nz1\nd(z)\nJeopardy Question\nGeneration:\nAnswer Query', 2, 91, '2026-07-02 23:55:14.877525'), ('fcc96ee5-9a8b-4e4a-b22a-1ecbe5c919bc', 'd5077a36-bde4-4e90-84d4-4559458ef2da', 6, 'Answer Generation\nRetriever p\u03b7\n(Non-Parametric)\nz4\nz3\nz2\nz1\nd(z)\nJeopardy Question\nGeneration:\nAnswer Query\nFigure 1: Overview of our appr ... (405 characters truncated) ... uestion answering. Here, we bring hybrid parametric\nand non-parametric memory to the “workhorse of NLP,” i.e. sequence-to-sequence (seq2seq) models.', 2, 100, '2026-07-02 23:55:14.877525'), ('87953293-1156-4aff-95b9-6db9f6177f04', 'd5077a36-bde4-4e90-84d4-4559458ef2da', 7, 'and non-parametric memory to the “workhorse of NLP,” i.e. sequence-to-sequence (seq2seq) models.\nWe endow pre-trained, parametric-memory generation  ... (380 characters truncated) ... obabilistic model trained end-to-end (Fig. 1). The\nretriever (Dense Passage Retriever [26], henceforth DPR) provides latent documents conditioned on', 2, 90, '2026-07-02 23:55:14.877525')  ... displaying 10 of 127 total bound parameter sets ...  ('24c51750-e6b1-4809-be4f-19af9e596c90', 'd5077a36-bde4-4e90-84d4-4559458ef2da', 125, 'H\nRetrieval Collapse\nIn preliminary experiments, we observed that for some tasks such as story generation [11], the\nretrieval component would “col ... (328 characters truncated) ... longer target sequences, which could result\nin less informative gradients for the retriever. Perez et al. [46] also found spurious retrieval results', 19, 96, '2026-07-02 23:55:14.885556'), ('ee1dcff4-45f9-4f6a-807e-70d545c66149', 'd5077a36-bde4-4e90-84d4-4559458ef2da', 126, 'in less informative gradients for the retriever. Perez et al. [46] also found spurious retrieval results\nwhen optimizing a retrieval component in or ... (40 characters truncated) ...  tasks.\nI\nNumber of instances per dataset\nThe number of training, development and test datapoints in each of our datasets is shown in Table 7.\n19', 19, 54, '2026-07-02 23:55:14.885597')])
+Batches:   0%|          | 0/3 [00:00<?, ?it/s]
+Batches:   0%|          | 0/4 [00:00<?, ?it/s][A
+
+Batches:   0%|          | 0/3 [00:00<?, ?it/s][A[ABatches:  33%|###3      | 1/3 [00:47<01:35, 47.77s/it]
+
+Batches:  33%|###3      | 1/3 [00:52<01:44, 52.12s/it][A[A
+Batches:  25%|##5       | 1/4 [00:53<02:40, 53.56s/it][A
+
+
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s][A[A[ALoading weights: 100%|##########| 199/199 [00:00<00:00, 3713.84it/s]
+
+
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s][A[A[A
+
+
+Batches: 100%|##########| 1/1 [00:02<00:00,  2.85s/it][A[A[ABatches: 100%|##########| 1/1 [00:02<00:00,  2.88s/it]

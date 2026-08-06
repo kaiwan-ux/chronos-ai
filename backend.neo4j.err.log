@@ -1,0 +1,4 @@
+INFO:     Started server process [9720]
+INFO:     Waiting for application startup.
+C:\Users\Tech Mehal\Desktop\chronos ai\.venv\Lib\site-packages\qdrant_client\async_qdrant_remote.py:231: UserWarning: Failed to obtain server version. Unable to check client-server compatibility. Set check_compatibility=False to skip version check.
+  show_warning(

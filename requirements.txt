@@ -1,0 +1,58 @@
+# ============================================================
+# Chronos AI — Production Runtime Dependencies
+# Phase 1: Core API Framework + Auth
+# Phase 2: Document Ingestion Pipeline + SQLite Persistence
+# Phase 3: Hybrid Retrieval Engine (Qdrant, BM25, Reranker)
+# Phase 4: RAG Pipeline (LLM, Streaming)
+# Phase 5: LangGraph Agentic Reasoning
+# Phase 6: Neo4j Knowledge Graph
+# Phase 7: Evaluation, Observability, MLflow, Prometheus
+# ============================================================
+
+# --- Web Framework ---
+fastapi>=0.110.0
+uvicorn[standard]>=0.28.0
+
+# --- Validation & Settings ---
+pydantic>=2.6.0
+pydantic-settings>=2.2.0
+
+# --- Authentication ---
+pyjwt[crypto]>=2.8.0
+bcrypt>=4.0.0
+
+# --- File Upload & Parsers ---
+python-multipart>=0.0.9
+pymupdf>=1.24.0
+python-docx>=1.1.0
+
+# --- Database ---
+sqlalchemy>=2.0.0
+aiosqlite>=0.20.0
+
+# --- Retrieval Engine (Phase 3) ---
+sentence-transformers>=2.5.0
+qdrant-client>=1.8.0
+rank-bm25>=0.2.2
+numpy>=1.24.0
+langchain-text-splitters>=0.2.0
+
+# --- Agentic Orchestration (Phase 5) ---
+langgraph>=0.1.0
+langchain-core>=0.2.0
+
+# --- Knowledge Graph (Phase 6) ---
+neo4j>=5.19.0
+
+# --- Observability & Metrics (Phase 7) ---
+prometheus-client>=0.20.0
+
+# --- Experiment Tracking (Phase 7) ---
+mlflow>=2.13.0
+
+# --- Evaluation Frameworks (Phase 7) ---
+# Optional: install in environment for evaluation runs
+# ragas>=0.1.0
+# deepeval>=0.21.0
+# datasets>=2.18.0
+# langchain-openai>=0.1.0
