@@ -21,7 +21,7 @@
 Chronos AI is a **production-ready, full-stack RAG platform** that combines advanced AI/ML techniques to provide accurate, grounded responses from your documents. Built with **Clean Architecture** principles, it features:
 
 - 🔍 **3-Stage Hybrid Retrieval** (Dense + Sparse + Reranking)
-- 🤖 **LangGraph Agentic Workflows** with self-reflection
+- 🤖 **LangGraph Agentic Workflows** with intelligent self-reflection
 - 🕸️ **Knowledge Graph Integration** via Neo4j
 - 📊 **Real-time Monitoring** with Prometheus & Grafana
 - 🔐 **Enterprise Security** (JWT, RBAC, audit logging)
