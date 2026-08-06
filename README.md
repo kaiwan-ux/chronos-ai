@@ -8,7 +8,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Code style: black](https://img.shields.io/badge/code%20style-black-000000.svg)](https://github.com/psf/black)
 
-**Enterprise-grade Retrieval-Augmented Generation (RAG) system with LangGraph agentic reasoning, hybrid search, and knowledge graph integration.**
+**Enterprise-grade Retrieval-Augmented Generation (RAG) system with LangGraph agentic reasoning, advanced hybrid search, and knowledge graph integration.**
 
 [Features](#-key-features) • [Quick Start](#-quick-start) • [Architecture](#-architecture) • [Documentation](#-documentation) • [Contributing](#-contributing)
 
