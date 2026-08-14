@@ -44,7 +44,7 @@ Chronos AI is a **production-ready, full-stack RAG platform** that combines adva
 - **Observability**: Structured logging, distributed tracing, Prometheus metrics
 
 ### 🗄️ **Multi-Database Stack**
-- **SQLite**: User data and conversation history
+- **SQLite**: User data and conversation history storage
 - **Qdrant**: Vector embeddings with HNSW indexing
 - **Neo4j**: Knowledge graph for entity relationships
 
