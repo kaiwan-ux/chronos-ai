@@ -50,7 +50,7 @@ Chronos AI is a **production-ready, full-stack RAG platform** that combines adva
 
 ### 📈 **Monitoring & Evaluation**
 - **40+ Prometheus Metrics** across 8 categories
-- **Grafana Dashboards** for system health and performance
+- **Grafana Dashboards** for real-time system health and performance
 - **MLflow Integration** for experiment tracking
 - **RAGAS & DeepEval** for RAG quality assessment
 
